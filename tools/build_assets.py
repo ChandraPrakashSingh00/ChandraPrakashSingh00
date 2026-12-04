@@ -2,15 +2,18 @@
 """
 Builds every animated SVG used by README.md, in a dark and a light version.
 
-Change the text in PROFILE or the colours in THEMES, then run:
+Change the text in PROFILE / PROJECTS or the colours in THEMES, then run:
 
     python tools/build_assets.py
 
 It also restyles dark_mode.svg / light_mode.svg (the live stats card that
-today.py updates) without touching the numbers today.py writes into it.
+today.py updates) without touching the numbers today.py writes into it, and
+rewrites the project grid in README.md between <!-- projects:start --> and
+<!-- projects:end --> so the links always match PROJECTS.
 """
 import math
 import pathlib
+import random
 import re
 from xml.sax.saxutils import escape
 
@@ -82,10 +85,64 @@ PIPELINE = [
 
 HEADERS = {
     'profile': ('01', 'Live Profile', 'AUTO-UPDATED EVERY HOUR'),
-    'build': ('02', 'What I Build', 'FRONTEND  ·  BACKEND  ·  DEPLOY'),
-    'stack': ('03', 'Tech Stack', 'LANGUAGES  ·  FRAMEWORKS  ·  TOOLS'),
-    'automation': ('04', 'How This Profile Works', 'GITHUB ACTIONS  ·  PYTHON  ·  SVG'),
+    'projects': ('02', 'Featured Projects', 'TAP ANY CARD TO OPEN IT'),
+    'build': ('03', 'What I Build', 'FRONTEND  ·  BACKEND  ·  DEPLOY'),
+    'stack': ('04', 'Tech Stack', 'LANGUAGES  ·  FRAMEWORKS  ·  TOOLS'),
+    'automation': ('05', 'How This Profile Works', 'GITHUB ACTIONS  ·  PYTHON  ·  SVG'),
 }
+
+# Featured project cards, two per row in this order.
+#   repo  = repository name under github.com/<PROFILE['github']>/  (the "Source on GitHub" bar links here)
+#   live  = deployed URL; the card opens it and shows a LIVE pill. None = the card opens the repo instead.
+#   desc  = one line, keep it under ~52 characters so it fits the card
+#   icon  = a key of ICONS, color = a key of ACCENTS
+PROJECTS = [
+    dict(slug='menuo', repo='Menuo-Digital-menus-QR-codes-for-restaurants',
+         live='https://menuo-five.vercel.app',
+         title='Menuo', kicker='SaaS · Restaurants',
+         desc='Digital menus & QR codes for restaurants.',
+         stack='React · Express · MongoDB', icon='qr', color='green'),
+    dict(slug='datapulse', repo='DataPulse--Dashboard-UI',
+         live='https://data-pulse-dashboard-ui.vercel.app',
+         title='DataPulse Analytics', kicker='Dashboard · TypeScript',
+         desc='SaaS analytics dashboard with interactive charts.',
+         stack='React · TypeScript · Recharts', icon='pulse', color='violet'),
+    dict(slug='heat-stress', repo='UTCI_Based-Heat-Stress-Risk-Index_Foracst-Project---Mern-Stack',
+         live='https://hsrif.com',
+         title='Heat Stress Risk Forecast', kicker='Research · IIT Roorkee',
+         desc='UTCI-based heat stress forecasting platform.',
+         stack='MongoDB · Express · React · Node', icon='thermo', color='amber'),
+    dict(slug='shelf-ui', repo='Shelf-UI',
+         live='https://www.shelfui.chandradev.in',
+         title='Shelf UI', kicker='Design system · npm',
+         desc='Accessible, themeable React component library.',
+         stack='React · JavaScript · CSS tokens', icon='layers', color='cyan'),
+    dict(slug='bluemart', repo='Premium-E-Commerce-Platform', live=None,
+         title='BlueMart E-Commerce', kicker='E-commerce · Full stack',
+         desc='React storefront, admin panel & Razorpay payments.',
+         stack='React · Node · MongoDB', icon='bag', color='blue'),
+    dict(slug='swachh-bharat', repo='Swachh-Bharat-Portal', live=None,
+         title='Swachh Bharat Portal', kicker='Civic tech · Full stack',
+         desc='Complaint tracking, eco store & admin dashboard.',
+         stack='React · Express · MongoDB', icon='leaf', color='green'),
+    dict(slug='quickblog', repo='QuickBlog-Appliaction-Mern-Stack', live=None,
+         title='QuickBlog', kicker='Blogging · MERN',
+         desc='Blog platform with JWT auth & admin dashboard.',
+         stack='MERN · JWT · Tailwind', icon='pen', color='pink'),
+    dict(slug='ems', repo='EMS-Mern-Stack-Peoject', live=None,
+         title='Employee Management', kicker='HR · MERN',
+         desc='Employees, task assignment & role-based access.',
+         stack='MERN · JWT · Tailwind', icon='users', color='indigo'),
+]
+
+# text above the project cards
+PROJECTS_BANNER = dict(
+    title='Real-World Web Apps & SaaS Platforms',
+    lines=['E-commerce, restaurant SaaS, analytics dashboards, climate research,',
+           'civic portals and a React component library — built end-to-end.'],
+    pills=[('FULL-STACK APPS', '#0EA5E9', '#2563EB'), ('SAAS & DASHBOARDS', '#10B981', '#0D9488'),
+           ('TAP CARDS BELOW', '#6366F1', '#8B5CF6')],
+)
 
 # --------------------------------------------------------------------------- #
 #  Design tokens
@@ -119,6 +176,17 @@ THEMES = {
         shadow='#1E3A8A', shadow_op=0.18,
         key='#0858D6', value='#1E293B', cc='#B5C2D8', add='#059669', dele='#DC2626',
     ),
+}
+
+# per-project card colours: g1 -> g2 is the icon tile gradient, dark/light is the accent text colour per theme
+ACCENTS = {
+    'blue': dict(g1='#38BDF8', g2='#2563EB', dark='#60A5FA', light='#1D4ED8'),
+    'green': dict(g1='#34D399', g2='#059669', dark='#34D399', light='#047857'),
+    'violet': dict(g1='#A78BFA', g2='#7C3AED', dark='#A78BFA', light='#6D28D9'),
+    'amber': dict(g1='#FBBF24', g2='#EA580C', dark='#FBBF24', light='#B45309'),
+    'cyan': dict(g1='#22D3EE', g2='#0891B2', dark='#22D3EE', light='#0E7490'),
+    'pink': dict(g1='#F472B6', g2='#DB2777', dark='#F472B6', light='#BE185D'),
+    'indigo': dict(g1='#818CF8', g2='#4F46E5', dark='#818CF8', light='#4338CA'),
 }
 
 # the code window in the hero stays dark in both themes
@@ -215,6 +283,19 @@ ICONS = {
     'code': '<path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5.5l-3 13"/>',
     'chart': '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 16v-4M12 16V8.5M16 16v-6"/>',
     'check': '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.2 9.5"/>',
+    # project icons
+    'bag': '<path d="M5 8h14l-1.2 12.1a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>',
+    'qr': '<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.3"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.3"/>'
+          '<rect x="3.5" y="14" width="6.5" height="6.5" rx="1.3"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1M20.5 14v1"/>',
+    'pulse': '<path d="M2.5 12h4l2.5-6.5 5 13 2.5-6.5h5"/>',
+    'thermo': '<path d="M14 14.6V5a2 2 0 0 0-4 0v9.6a4 4 0 1 0 4 0z"/><path d="M12 9v8"/>',
+    'layers': '<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/>',
+    'leaf': '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/>'
+            '<path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>',
+    'pen': '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>'
+             '<path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+    'arrow': '<path d="M7 17L17 7M8.5 7H17v8.5"/>',
 }
 
 
@@ -503,6 +584,294 @@ def automation(t):
 
 
 # --------------------------------------------------------------------------- #
+#  Featured projects: a banner, then per project a card and a "source" bar
+# --------------------------------------------------------------------------- #
+CARD_W, CARD_H, SOURCE_H = 490, 112, 36   # two cards per row, each shown at 49% width
+
+PING_CSS = """.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(3);opacity:0}}
+.nudge{animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}"""
+
+
+def repo_url(p):
+    return f'https://github.com/{PROFILE["github"]}/{p["repo"]}'
+
+
+def card_href(p):
+    return p['live'] or repo_url(p)
+
+
+def card_alt(p):
+    return f'{p["title"]}: {p["desc"]} (opens the {"live site" if p["live"] else "source code"})'
+
+
+def check_projects():
+    slugs = [p['slug'] for p in PROJECTS]
+    assert len(slugs) == len(set(slugs)), 'project slugs must be unique'
+    for p in PROJECTS:
+        assert p['icon'] in ICONS, f'unknown icon {p["icon"]!r} for {p["slug"]}'
+        assert p['color'] in ACCENTS, f'unknown color {p["color"]!r} for {p["slug"]}'
+        assert len(p['desc']) <= 54, f'description too long for the card: {p["slug"]}'
+        assert len(p['title']) <= 28, f'title too long for the card: {p["slug"]}'
+
+
+def project_card(t, theme, p):
+    W, H = CARD_W, CARD_H
+    a = ACCENTS[p['color']]
+    ink = a[theme]
+    tint_hi, tint_lo, edge, ghost = (.22, .05, .5, .14) if theme == 'dark' else (.11, .02, .4, .11)
+    defs = (f'<clipPath id="clip"><rect width="{W}" height="{H}" rx="14"/></clipPath>'
+            f'<linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="{a["g2"]}" stop-opacity="{tint_hi}"/>'
+            f'<stop offset="1" stop-color="{a["g2"]}" stop-opacity="{tint_lo}"/></linearGradient>'
+            f'<linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="{a["g1"]}"/><stop offset="1" stop-color="{a["g2"]}"/></linearGradient>'
+            f'<linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="{a["g1"]}"/>'
+            f'<stop offset=".7" stop-color="{a["g2"]}"/><stop offset="1" stop-color="{a["g2"]}" stop-opacity="0"/>'
+            f'</linearGradient>')
+    # no entrance animation on the card itself: it fills the whole SVG, so moving it would crop an edge
+    css = PING_CSS + """
+.ghost{animation:bob 7s ease-in-out infinite}"""
+    gx, gy = W - 66, H - 18
+    body = ['<g>',
+            f'<g clip-path="url(#clip)"><rect width="{W}" height="{H}" fill="{t["surface"]}"/>'
+            f'<rect width="{W}" height="{H}" fill="url(#tint)"/>'
+            f'<g class="ghost" opacity="{ghost}"><g transform="rotate(-14 {gx} {gy})">'
+            f'{icon(p["icon"], gx, gy, 3.4, ink, 1.7)}</g></g>'
+            f'<rect x="20" y="0" width="104" height="3" fill="url(#bar)"/></g>',
+            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="13.5" fill="none" stroke="{a["g2"]}" '
+            f'stroke-opacity="{edge}"/>']
+
+    # icon tile
+    tx, ty, ts = 20, 35, 46
+    body.append(f'<rect x="{tx}" y="{ty}" width="{ts}" height="{ts}" rx="12" fill="url(#tile)"/>'
+                f'<path d="M{tx} {ty + 12}a12 12 0 0 1 12-12h{ts - 24}a12 12 0 0 1 12 12v{ts / 2 - 12:g}h-{ts}z" '
+                f'fill="#fff" fill-opacity=".14"/>'
+                f'{icon(p["icon"], tx + ts / 2, ty + ts / 2, .9, "#fff", 2)}')
+
+    # text
+    x = 86
+    body.append(f'<text x="{x}" y="41" class="mono" font-size="9.5" font-weight="700" letter-spacing="1.4" '
+                f'fill="{ink}">{esc(p["kicker"].upper())}</text>'
+                f'<text x="{x}" y="65" class="sans" font-size="17.5" font-weight="700" '
+                f'fill="{t["text"]}">{esc(p["title"])}</text>'
+                f'<text x="{x}" y="88" class="sans" font-size="12.5" fill="{t["muted"]}">{esc(p["desc"])}</text>')
+
+    # LIVE / SOURCE pill and arrow
+    live = bool(p['live'])
+    pw, label, color = (58, 'LIVE', t['ok']) if live else (74, 'SOURCE', t['muted'])
+    px, py, ph = W - 46 - pw, 14, 19
+    cy = py + ph / 2
+    body.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="{ph / 2}" fill="{color}" fill-opacity=".14" '
+                f'stroke="{color}" stroke-opacity=".3"/>')
+    if live:
+        body.append(f'<circle class="ping" cx="{px + 12}" cy="{cy}" r="3" fill="{color}"/>'
+                    f'<circle cx="{px + 12}" cy="{cy}" r="3" fill="{color}"/>')
+    else:
+        body.append(f'<circle cx="{px + 12}" cy="{cy}" r="2.6" fill="none" stroke="{color}" stroke-width="1.4"/>')
+    body.append(f'<text x="{px + 21}" y="{cy + 3.4:.1f}" class="mono" font-size="9.5" font-weight="700" '
+                f'letter-spacing="1.2" fill="{color}">{label}</text>'
+                f'<g class="nudge">{icon("arrow", W - 25, cy, .62, ink, 2.2)}</g>')
+    body.append('</g>')
+    return svg(W, H, card_alt(p), '\n'.join(body), defs, css)
+
+
+def project_source(t, theme, p):
+    """Slim bar under each card that links to the repository."""
+    W, H = CARD_W, SOURCE_H
+    ink = ACCENTS[p['color']][theme]
+    body = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="{t["surface"]}" stroke="{t["border"]}"/>\n'
+            f'<g transform="translate(14 {H / 2 - 8:g}) scale(.6667)"><path fill="{ink}" d="{OCTICON}"/></g>\n'
+            f'<text x="38" y="{H / 2 + 4.3:.1f}" class="sans" font-size="12.5" font-weight="600" '
+            f'fill="{t["text"]}">Source on GitHub</text>\n'
+            f'<text x="{W - 40}" y="{H / 2 + 3.8:.1f}" text-anchor="end" class="mono" font-size="10.5" '
+            f'fill="{t["dim"]}">{esc(p["stack"])}</text>\n'
+            f'<g class="nudge">{icon("arrow", W - 22, H / 2, .55, ink, 2.2)}</g>')
+    return svg(W, H, f'Source code of {p["title"]} on GitHub', body, '', PING_CSS)
+
+
+def qr_modules(n, seed=7):
+    """Random-looking but fixed QR modules, leaving the three finder corners empty."""
+    rng = random.Random(seed)
+
+    def finder(r, c):
+        return (r < 4 and c < 4) or (r < 4 and c >= n - 4) or (r >= n - 4 and c < 4)
+    return [(r, c) for r in range(n) for c in range(n) if not finder(r, c) and rng.random() < .5]
+
+
+def projects_banner(t):
+    W, H = 1000, 280
+    B = PROJECTS_BANNER
+    n_live = sum(1 for p in PROJECTS if p['live'])
+    ok = t['ok']
+    defs = [f'<clipPath id="frame"><rect width="{W}" height="{H}" rx="20"/></clipPath>',
+            dots_pattern('dots', t), glow('glowA', t['glow1'], t['glow_op']), glow('glowB', t['glow2'], t['glow_op']),
+            sunset('barFill', t, '0', '0', '0', '1'),
+            f'<filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" '
+            f'stdDeviation="12" flood-color="{t["shadow"]}" flood-opacity="{t["shadow_op"]}"/></filter>']
+    for i, (_, c1, c2) in enumerate(B['pills']):
+        defs.append(f'<linearGradient id="pill{i}" x1="0" x2="1"><stop offset="0" stop-color="{c1}"/>'
+                    f'<stop offset="1" stop-color="{c2}"/></linearGradient>')
+    css = PING_CSS + """
+.blobA{animation:driftA 16s ease-in-out infinite alternate}
+.blobB{animation:driftB 19s ease-in-out infinite alternate}
+@keyframes driftA{to{transform:translate(60px,30px)}}
+@keyframes driftB{to{transform:translate(-90px,-30px)}}
+.float{animation:bob 6s ease-in-out infinite}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 3.2s ease-in-out infinite}
+@keyframes grow{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+.scan{animation:scan 2.2s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(40px)}}
+.drop{animation:drop 1.6s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:translateY(-1.5px)}50%{transform:translateY(2px)}}
+.in1{animation:rise .8s ease-out both .1s}.in2{animation:rise .8s ease-out both .25s}
+.in3{animation:rise .8s ease-out both .4s}.in4{animation:rise .8s ease-out both .55s}"""
+    body = ['<g clip-path="url(#frame)">',
+            f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>',
+            '<circle class="blobA" cx="170" cy="140" r="260" fill="url(#glowA)"/>',
+            '<circle class="blobB" cx="880" cy="290" r="300" fill="url(#glowB)"/>',
+            f'<rect width="{W}" height="{H}" fill="url(#dots)"/>',
+            f'<g opacity=".07"><g transform="rotate(-12 935 196)">{icon("code", 935, 196, 5.6, t["text"], 1.5)}</g></g>',
+            '</g>',
+            f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="19.5" fill="none" stroke="{t["border"]}"/>']
+
+    # illustration: browser window with a dashboard ----------------------------
+    bx, by, bw, bh = 44, 54, 228, 154
+    g = ['<g class="float">',
+         f'<g filter="url(#shadow)"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="12" fill="{t["surface"]}" '
+         f'stroke="{t["border"]}"/></g>',
+         f'<path d="M{bx + 12} {by + .5}h{bw - 24}a11.5 11.5 0 0 1 11.5 11.5v13h-{bw - 1}v-13a11.5 11.5 0 0 1 '
+         f'11.5-11.5z" fill="{t["surface2"]}"/>',
+         f'<path d="M{bx + .5} {by + 25.5}h{bw - 1}" stroke="{t["border"]}"/>',
+         f'<rect x="{bx + 62}" y="{by + 8}" width="110" height="10" rx="5" fill="{t["bg"]}" stroke="{t["border"]}"/>',
+         f'<rect x="{bx + 10}" y="{by + 34}" width="38" height="{bh - 44}" rx="7" fill="{t["surface2"]}"/>']
+    for k, col in enumerate(('#FF5F57', '#FEBC2E', '#28C840')):
+        g.append(f'<circle cx="{bx + 14 + k * 11}" cy="{by + 13}" r="3.3" fill="{col}"/>')
+    for k in range(5):
+        g.append(f'<rect x="{bx + 17}" y="{by + 44 + k * 13}" width="24" height="5" rx="2.5" '
+                 f'fill="{t["accent"] if k == 0 else t["border"]}"/>')
+    for k, (vw, col) in enumerate(((28, t['g1']), (22, ok), (32, t['g3']))):
+        kx = bx + 56 + k * 56
+        g.append(f'<rect x="{kx}" y="{by + 34}" width="48" height="28" rx="6" fill="{t["surface2"]}" stroke="{t["border"]}"/>'
+                 f'<rect x="{kx + 7}" y="{by + 41}" width="18" height="4" rx="2" fill="{t["dim"]}" fill-opacity=".6"/>'
+                 f'<rect x="{kx + 7}" y="{by + 50}" width="{vw}" height="6" rx="3" fill="{col}"/>')
+    base = by + bh - 12
+    for k, bar_h in enumerate((30, 46, 36, 60, 44, 70, 54)):
+        g.append(f'<rect class="grow" style="animation-delay:{k * .18:.2f}s" x="{bx + 58 + k * 22}" y="{base - bar_h}" '
+                 f'width="14" height="{bar_h}" rx="3" fill="url(#barFill)"/>')
+    g.append('</g>')
+    body += g
+
+    # illustration: phone with a QR menu --------------------------------------
+    px, py, pw, ph = 226, 100, 96, 164
+    n, cs = 11, 3.8
+    qs = n * cs
+    qx, qy = px + (pw - qs) / 2, py + 26
+    dark_ink = '#0B1324'
+    g = ['<g class="float" style="animation-delay:-2.5s">',
+         f'<g filter="url(#shadow)"><rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="18" fill="{CODE["bg"]}" '
+         f'stroke="{CODE["border"]}" stroke-width="1.5"/></g>',
+         f'<rect x="{px + 5}" y="{py + 5}" width="{pw - 10}" height="{ph - 10}" rx="14" fill="{t["surface"]}"/>',
+         f'<rect x="{px + pw / 2 - 13:g}" y="{py + 11}" width="26" height="5" rx="2.5" fill="{t["border"]}"/>',
+         f'<rect x="{qx - 5:.1f}" y="{qy - 5}" width="{qs + 10:.1f}" height="{qs + 10:.1f}" rx="7" fill="#FFFFFF" '
+         f'stroke="{t["border"]}"/>']
+    for r0, c0 in ((0, 0), (0, n - 3), (n - 3, 0)):
+        g.append(f'<rect x="{qx + c0 * cs + .8:.1f}" y="{qy + r0 * cs + .8:.1f}" width="{3 * cs - 1.6:.1f}" '
+                 f'height="{3 * cs - 1.6:.1f}" rx="2" fill="none" stroke="{dark_ink}" stroke-width="1.6"/>'
+                 f'<rect x="{qx + (c0 + 1) * cs + .4:.1f}" y="{qy + (r0 + 1) * cs + .4:.1f}" width="{cs - .8:.1f}" '
+                 f'height="{cs - .8:.1f}" rx=".8" fill="{dark_ink}"/>')
+    g.append(''.join(f'<rect x="{qx + c * cs + .3:.1f}" y="{qy + r * cs + .3:.1f}" width="{cs - .6:.1f}" '
+                     f'height="{cs - .6:.1f}" rx=".6" fill="{dark_ink}"/>' for r, c in qr_modules(n)))
+    g.append(f'<rect class="scan" x="{qx - 3:.1f}" y="{qy - 1}" width="{qs + 6:.1f}" height="2" rx="1" fill="{ok}"/>')
+    ty = qy + qs
+    g.append(f'<rect x="{px + 14}" y="{ty + 12:.1f}" width="46" height="6" rx="3" fill="{t["text"]}" fill-opacity=".85"/>'
+             f'<rect x="{px + 14}" y="{ty + 22:.1f}" width="30" height="4" rx="2" fill="{t["dim"]}" fill-opacity=".7"/>')
+    for k, col in enumerate((ACCENTS['amber']['g2'], ACCENTS['pink']['g2'], ACCENTS['green']['g2'])):
+        ry = ty + 36 + k * 17
+        g.append(f'<circle cx="{px + 19}" cy="{ry + 4:.1f}" r="5" fill="{col}"/>'
+                 f'<rect x="{px + 29}" y="{ry:.1f}" width="34" height="4" rx="2" fill="{t["muted"]}" fill-opacity=".55"/>'
+                 f'<rect x="{px + 29}" y="{ry + 7:.1f}" width="22" height="3" rx="1.5" fill="{t["dim"]}" fill-opacity=".5"/>'
+                 f'<rect x="{px + pw - 28}" y="{ry + 1:.1f}" width="14" height="7" rx="3.5" fill="{ok}" fill-opacity=".3"/>')
+    g.append('</g>')
+    body += g
+
+    # floating "200 OK" chip and "Deployed" toast -----------------------------
+    body.append('<g class="float" style="animation-delay:-3.6s">'
+                f'<g filter="url(#shadow)"><rect x="196" y="24" width="82" height="26" rx="13" fill="{t["surface"]}" '
+                f'stroke="{t["border"]}"/></g>'
+                f'<circle class="ping" cx="211" cy="37" r="3.5" fill="{ok}"/><circle cx="211" cy="37" r="3.5" fill="{ok}"/>'
+                f'<text x="222" y="41.2" class="mono" font-size="11.5" font-weight="700" fill="{ok}">200 OK</text></g>')
+    body.append('<g class="float" style="animation-delay:-1.2s">'
+                f'<g filter="url(#shadow)"><rect x="26" y="222" width="156" height="38" rx="19" fill="{t["surface"]}" '
+                f'stroke="{t["border"]}"/></g>'
+                f'<circle cx="46" cy="241" r="10" fill="{ok}"/>'
+                '<path d="M41.5 241.3l3 3 5.5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" '
+                'stroke-linejoin="round"/>'
+                f'<text x="64" y="238" class="sans" font-size="13" font-weight="700" fill="{t["text"]}">Deployed</text>'
+                f'<text x="64" y="251.5" class="mono" font-size="9.5" fill="{t["dim"]}">production · live</text></g>')
+
+    # text column -------------------------------------------------------------
+    x = 366
+    kicker = f'{len(PROJECTS)} PROJECTS  •  {n_live} LIVE DEPLOYMENTS'
+    body.append(f'<g class="in1"><circle class="ping" cx="{x + 5}" cy="76" r="4" fill="{ok}"/>'
+                f'<circle cx="{x + 5}" cy="76" r="4" fill="{ok}"/>'
+                f'<text x="{x + 18}" y="80" class="mono pre" font-size="11.5" font-weight="700" letter-spacing="1.5" '
+                f'fill="{ok}">{esc(kicker)}</text></g>')
+    body.append(f'<g class="in2"><text x="{x}" y="121" class="sans" font-size="27" font-weight="800" '
+                f'letter-spacing="-.3" fill="{t["text"]}">{esc(B["title"])}</text></g>')
+    body.append('<g class="in3">' + ''.join(
+        f'<text x="{x}" y="{156 + k * 23}" class="sans" font-size="15" fill="{t["muted"]}">{esc(line)}</text>'
+        for k, line in enumerate(B['lines'])) + '</g>')
+    pills, pxx = ['<g class="in4">'], x
+    for i, (label, _, _) in enumerate(B['pills']):
+        last = i == len(B['pills']) - 1
+        w = len(label) * 7.8 + 34 + (18 if last else 0)
+        pills.append(f'<rect x="{pxx:.1f}" y="200" width="{w:.1f}" height="34" rx="17" fill="url(#pill{i})"/>'
+                     f'<text x="{pxx + (w - (18 if last else 0)) / 2:.1f}" y="221.1" text-anchor="middle" class="mono" '
+                     f'font-size="11.5" font-weight="700" letter-spacing=".9" fill="#fff">{esc(label)}</text>')
+        if last:   # little arrow pointing at the cards
+            ax = pxx + w - 24
+            pills.append(f'<g class="drop"><path d="M{ax:.1f} 211.5v10M{ax - 4:.1f} 218l4 4 4-4" fill="none" '
+                         f'stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>')
+        pxx += w + 12
+    pills.append('</g>')
+    body += pills
+    label = f'Featured projects: {len(PROJECTS)} projects, {n_live} live deployments. {B["title"]}'
+    return svg(W, H, label, '\n'.join(body), ''.join(defs), css)
+
+
+def picture(base, alt, width):
+    """README <picture> that swaps the dark/light SVG with the viewer's theme."""
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{base}-dark.svg">'
+            f'<source media="(prefers-color-scheme: light)" srcset="assets/{base}-light.svg">'
+            f'<img alt="{esc(alt)}" src="assets/{base}-dark.svg" width="{width}" /></picture>')
+
+
+def readme_projects():
+    """The card grid for README.md: two cards per row, each with its source bar underneath."""
+    rows = []
+    for i in range(0, len(PROJECTS), 2):
+        pair = PROJECTS[i:i + 2]
+        cards = [f'  <a href="{esc(card_href(p))}">{picture("projects/" + p["slug"], card_alt(p), "49%")}</a>'
+                 for p in pair]
+        sources = [f'  <a href="{esc(repo_url(p))}">'
+                   f'{picture("projects/" + p["slug"] + "-source", "Source code of " + p["title"] + " on GitHub", "49%")}</a>'
+                   for p in pair]
+        rows.append('<p align="center">\n' + '\n'.join(cards) + '\n  <br/>\n' + '\n'.join(sources) + '\n</p>')
+    return '\n'.join(rows)
+
+
+def update_readme():
+    path = ROOT / 'README.md'
+    s = path.read_text(encoding='utf-8')
+    block = '<!-- projects:start -->\n' + readme_projects() + '\n<!-- projects:end -->'
+    s, n = re.subn(r'<!-- projects:start -->.*?<!-- projects:end -->', lambda _: block, s, count=1, flags=re.S)
+    assert n == 1, 'README.md has no <!-- projects:start --> ... <!-- projects:end --> block'
+    path.write_text(s, encoding='utf-8')
+
+
+# --------------------------------------------------------------------------- #
 #  Footer
 # --------------------------------------------------------------------------- #
 def footer(t):
@@ -684,6 +1053,7 @@ def card_info(t, uptime):
 
 # --------------------------------------------------------------------------- #
 def main():
+    check_projects()
     out = []
 
     def write(rel, content):
@@ -696,6 +1066,10 @@ def main():
         write(f'hero-{theme}.svg', hero(t, theme))
         for key, (num, title, sub) in HEADERS.items():
             write(f'headers/{key}-{theme}.svg', header(t, num, title, sub))
+        write(f'projects-{theme}.svg', projects_banner(t))
+        for p in PROJECTS:
+            write(f'projects/{p["slug"]}-{theme}.svg', project_card(t, theme, p))
+            write(f'projects/{p["slug"]}-source-{theme}.svg', project_source(t, theme, p))
         write(f'build-{theme}.svg', build(t))
         write(f'stack-extra-{theme}.svg', stack_extra(t))
         write(f'automation-{theme}.svg', automation(t))
@@ -706,6 +1080,16 @@ def main():
     write('badges/github.svg', badge('github', '', 'GitHub'))
     write('badges/linkedin.svg', badge('linkedin', '', 'LinkedIn'))
     write('badges/instagram.svg', badge('instagram', '', 'Instagram'))
+
+    # drop cards of projects that were removed from PROJECTS
+    built = set(out)
+    for old in sorted((ASSETS / 'projects').glob('*.svg')):
+        if str(old.relative_to(ROOT)) not in built:
+            old.unlink()
+            out.append(f'{old.relative_to(ROOT)} (removed)')
+
+    update_readme()
+    out.append('README.md (project grid)')
     print('built:', *out, sep='\n  ')
 
 
