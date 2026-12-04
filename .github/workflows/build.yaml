@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: "0 * * * *"
   workflow_dispatch:
+# the built-in GITHUB_TOKEN checks out and pushes the updated SVGs;
+# the ACCESS_TOKEN secret is only used to read stats from the GitHub API
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,7 +17,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.ACCESS_TOKEN }}
           fetch-depth: 1
       - name: Get Python 3.12
         uses: actions/setup-python@v5
@@ -31,12 +34,12 @@ jobs:
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
         run: |
-          test -n "$ACCESS_TOKEN" || (echo "ACCESS_TOKEN is empty"; exit 1)
-          curl -f -sS -H "Authorization: token $ACCESS_TOKEN" https://api.github.com/user >/dev/null
+          test -n "$ACCESS_TOKEN" || { echo "::error::ACCESS_TOKEN secret is missing. Add it in Settings > Secrets and variables > Actions."; exit 1; }
+          curl -f -sS -H "Authorization: token $ACCESS_TOKEN" https://api.github.com/user >/dev/null || { echo "::error::ACCESS_TOKEN is invalid or expired. Create a new classic token (ghp_...) with repo + read:user scopes."; exit 1; }
       - name: Update README file
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
-          USER_NAME: ${{ secrets.USER_NAME }}
+          USER_NAME: ${{ secrets.USER_NAME || github.repository_owner }}
         run: python today.py
       - name: Commit
         run: |-
