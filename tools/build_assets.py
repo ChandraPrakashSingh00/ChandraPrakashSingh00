@@ -27,10 +27,14 @@ PROFILE = dict(
     github='chandraprakashsingh00',
     linkedin='chandraprakashsingh00',   # linkedin.com/in/<this>
     instagram='chandraprakashsingh00',  # instagram.com/<this>
+    website='chandradev.in',            # shown text; link is https://www.chandradev.in
     role='Full Stack Developer',
     typing=['MERN apps', 'REST APIs', 'clean interfaces', 'things that ship'],
-    chips=['MongoDB', 'Express', 'React', 'Node.js', 'TypeScript'],
+    chips=['React', 'Node.js', 'Express', 'MongoDB', 'REST APIs'],
 )
+
+# pills shown under the skill icons (things skillicons.dev has no icon for)
+STACK_EXTRA = ['MERN Stack', 'REST APIs']
 
 # right-hand side of the live stats card (dark_mode.svg / light_mode.svg)
 # None = empty line, 'contact' = the "- Contact ---" divider, value None = filled in by today.py
@@ -45,11 +49,12 @@ CARD_ROWS = [
     (['Languages', 'Web'], 'HTML, CSS'),
     (['Languages', 'Real'], 'English, Hindi'),
     (['Frontend'], 'React, Redux, Tailwind CSS'),
-    (['Backend'], 'Node.js, Express, MongoDB'),
+    (['Backend'], 'Node.js, Express, MongoDB, REST APIs'),
     None,
-    (['Tools'], 'Git, GitHub, Postman, npm'),
+    (['Tools'], 'Git, GitHub, Postman, Figma'),
     None,
     'contact',
+    (['Website'], PROFILE['website']),
     (['GitHub'], PROFILE['github']),
     (['LinkedIn'], PROFILE['linkedin']),
     (['Instagram'], PROFILE['instagram']),
@@ -58,10 +63,10 @@ CARD_ROWS = [
 BUILD_CARDS = [
     dict(icon='browser', title='Frontend', tag='skeleton',
          lines=['Responsive, fast and accessible', 'UIs with React and Tailwind.'],
-         chips=['React', 'Redux', 'Tailwind']),
+         chips=['React', 'Redux', 'Tailwind', 'Figma']),
     dict(icon='server', title='Backend', tag='status',
          lines=['REST APIs, auth and databases', 'with Node, Express and MongoDB.'],
-         chips=['Node.js', 'Express', 'MongoDB']),
+         chips=['Node.js', 'Express', 'REST APIs']),
     dict(icon='rocket', title='Deploy & Automate', tag='progress',
          lines=['Git workflows, CI/CD pipelines', 'and shipping to production.'],
          chips=['Git', 'GitHub', 'Postman']),
@@ -275,7 +280,8 @@ def hero(t, theme):
     # left column ----------------------------------------------------------
     body.append(f'<g class="in1">{logo_tile(48, 38, 48, t, "tile", 15)}'
                 f'<text x="110" y="58" class="mono" font-size="13.5" fill="{t["text"]}">@{esc(P["github"])}</text>'
-                f'<text x="110" y="79" class="sans" font-size="13" fill="{t["muted"]}">{esc(P["role"])}</text></g>')
+                f'<text x="110" y="79" class="sans" font-size="13" fill="{t["muted"]}">{esc(P["role"])}  ·  '
+                f'<tspan fill="{t["accent"]}">{esc(P["website"])}</tspan></text></g>')
     body.append(f'<g class="in2"><text x="48" y="142" class="sans wave" font-size="22">👋</text>'
                 f'<text x="82" y="141" class="sans" font-size="20" fill="{t["muted"]}">Hi there, I\'m</text></g>')
     body.append(f'<g class="in3"><text x="46" y="192" class="sans" font-size="44" font-weight="800" '
@@ -318,9 +324,9 @@ def hero(t, theme):
         (2, [('name', 'key'), (': ', 'punc'), (f'"{name}"', 'str'), (',', 'punc')]),
         (2, [('role', 'key'), (': ', 'punc'), (f'"{esc(P["role"])}"', 'str'), (',', 'punc')]),
         (2, [('stack', 'key'), (': ', 'punc'), ('"MERN"', 'str'), (',', 'punc')]),
-        (2, [('tools', 'key'), (': [', 'punc'), ('"Git"', 'str'), (', ', 'punc'), ('"GitHub"', 'str'),
-             (', ', 'punc'), ('"Postman"', 'str'), ('],', 'punc')]),
-        (2, [('coffee', 'key'), (': ', 'punc'), ('Infinity', 'num'), (',', 'punc')]),
+        (2, [('tools', 'key'), (': [', 'punc'), ('"Git"', 'str'), (', ', 'punc'), ('"Postman"', 'str'),
+             (', ', 'punc'), ('"Figma"', 'str'), ('],', 'punc')]),
+        (2, [('website', 'key'), (': ', 'punc'), (f'"{esc(P["website"])}"', 'str'), (',', 'punc')]),
         (0, [('};', 'punc')]),
         (0, [('// always building something new', 'comment')]),
     ]
@@ -437,6 +443,23 @@ def build(t):
     return svg(W, H, 'What I build: frontend, backend, deploy and automate', '\n'.join(body), ''.join(defs), css)
 
 
+def stack_extra(t):
+    """Pills under the skill icons, centred."""
+    W, H, fs, cw, ph = 1000, 44, 13, 7.6, 30
+    widths = [len(x) * cw + 40 for x in STACK_EXTRA]
+    x = (W - (sum(widths) + 12 * (len(widths) - 1))) / 2
+    defs = sunset('accent', t)
+    body = []
+    for label, w in zip(STACK_EXTRA, widths):
+        body.append(f'<g><rect x="{x:.1f}" y="7" width="{w:.1f}" height="{ph}" rx="{ph / 2}" fill="{t["chip_bg"]}" '
+                    f'stroke="{t["border"]}"/><circle cx="{x + 16:.1f}" cy="{7 + ph / 2}" r="4" fill="url(#accent)"/>'
+                    f'<text x="{x + 28:.1f}" y="{7 + ph / 2 + fs * 0.36:.1f}" class="mono" font-size="{fs}" '
+                    f'font-weight="600" fill="{t["chip_text"]}" textLength="{len(label) * cw:.1f}" '
+                    f'lengthAdjust="spacing">{esc(label)}</text></g>')
+        x += w + 12
+    return svg(W, H, 'Also: ' + ', '.join(STACK_EXTRA), '\n'.join(body), defs)
+
+
 # --------------------------------------------------------------------------- #
 #  "How this profile works" pipeline
 # --------------------------------------------------------------------------- #
@@ -500,7 +523,7 @@ def footer(t):
 <g class="in">
 {logo_tile(484, 46, 32, t, 'tile', 10.5)}
 <text x="500" y="102" text-anchor="middle" class="sans" font-size="13.5" fill="{t["muted"]}">Designed &amp; built by <tspan fill="{t["text"]}" font-weight="700">{esc(P["name"])}</tspan></text>
-<text x="500" y="121" text-anchor="middle" class="mono" font-size="11" fill="{t["dim"]}">@{esc(P["github"])}  ·  GitHub  ·  LinkedIn  ·  Instagram</text>
+<text x="500" y="121" text-anchor="middle" class="mono" font-size="11" fill="{t["dim"]}">{esc(P["website"])}  ·  @{esc(P["github"])}  ·  LinkedIn  ·  Instagram</text>
 </g>"""
     return svg(W, H, f'Designed and built by {P["name"]}', body, defs, css)
 
@@ -517,6 +540,8 @@ OCTICON = ('M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-
 BADGE_COLOR = BRAND
 
 BADGE_GLYPHS = {
+    'website': ('<g fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="9.5"/>'
+                '<path d="M2.5 12h19M12 2.5c2.8 2.6 4.2 5.8 4.2 9.5s-1.4 6.9-4.2 9.5c-2.8-2.6-4.2-5.8-4.2-9.5s1.4-6.9 4.2-9.5z"/></g>'),
     'github': f'<path fill="#fff" d="{OCTICON}"/>',
     'linkedin': ('<rect x="2" y="2" width="20" height="20" rx="3.5" fill="#fff"/>'
                  '<rect x="6" y="10" width="3" height="8" fill="#555"/><circle cx="7.5" cy="6.8" r="1.8" fill="#555"/>'
@@ -530,17 +555,18 @@ BADGE_GLYPHS = {
 def badge(kind, label, value):
     """Flat 20px badge that matches the VISITS counter next to it."""
     lt, vt = len(label) * 6.4, len(value) * 6.3   # text widths, forced with textLength
-    lw, vw = 22 + lt + 7, vt + 12
+    lw = 22 + lt + 7 if label else 22               # no label = icon-only left part
+    vw = vt + 12
     w = lw + vw
     font = 'DejaVu Sans,Verdana,Geneva,sans-serif'
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.1f} 20" width="{w:.1f}" height="20" role="img" aria-label="{label}: {value}">
-<title>{label}: {value}</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.1f} 20" width="{w:.1f}" height="20" role="img" aria-label="{label + ': ' if label else ''}{value}">
+<title>{label + ': ' if label else ''}{value}</title>
 <linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>
 <clipPath id="r"><rect width="{w:.1f}" height="20" rx="3" fill="#fff"/></clipPath>
 <g clip-path="url(#r)"><rect width="{lw:.1f}" height="20" fill="#555"/><rect x="{lw:.1f}" width="{vw:.1f}" height="20" fill="{BADGE_COLOR}"/><rect width="{w:.1f}" height="20" fill="url(#s)"/></g>
 <g transform="translate(5 3.5) scale(.54)">{BADGE_GLYPHS[kind]}</g>
 <g fill="#fff" font-family="{font}" font-size="11">
-<text x="22" y="15" fill="#010101" fill-opacity=".3" textLength="{lt:.1f}">{label}</text><text x="22" y="14" textLength="{lt:.1f}">{label}</text>
+{f'<text x="22" y="15" fill="#010101" fill-opacity=".3" textLength="{lt:.1f}">{label}</text><text x="22" y="14" textLength="{lt:.1f}">{label}</text>' if label else ''}
 <text x="{lw + 6:.1f}" y="15" fill="#010101" fill-opacity=".3" textLength="{vt:.1f}">{value}</text><text x="{lw + 6:.1f}" y="14" textLength="{vt:.1f}">{value}</text>
 </g></svg>
 """
@@ -671,13 +697,15 @@ def main():
         for key, (num, title, sub) in HEADERS.items():
             write(f'headers/{key}-{theme}.svg', header(t, num, title, sub))
         write(f'build-{theme}.svg', build(t))
+        write(f'stack-extra-{theme}.svg', stack_extra(t))
         write(f'automation-{theme}.svg', automation(t))
         write(f'footer-{theme}.svg', footer(t))
         restyle_card(ROOT / f'{theme}_mode.svg', t)
         out.append(f'{theme}_mode.svg (restyled)')
-    write('badges/github.svg', badge('github', 'GitHub', PROFILE['github']))
-    write('badges/linkedin.svg', badge('linkedin', 'LinkedIn', PROFILE['linkedin']))
-    write('badges/instagram.svg', badge('instagram', 'Instagram', PROFILE['instagram']))
+    write('badges/website.svg', badge('website', '', PROFILE['website']))
+    write('badges/github.svg', badge('github', '', 'GitHub'))
+    write('badges/linkedin.svg', badge('linkedin', '', 'LinkedIn'))
+    write('badges/instagram.svg', badge('instagram', '', 'Instagram'))
     print('built:', *out, sep='\n  ')
 
 

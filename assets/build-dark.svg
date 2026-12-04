@@ -35,6 +35,7 @@
 <g class=""><rect x="23" y="183" width="54.5" height="24" rx="12.0" fill="#0E1A31" stroke="#1B2A45"/><text x="50.2" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#D6E4FF">React</text></g>
 <g class=""><rect x="84.5" y="183" width="54.5" height="24" rx="12.0" fill="#0E1A31" stroke="#1B2A45"/><text x="111.8" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#D6E4FF">Redux</text></g>
 <g class=""><rect x="146.0" y="183" width="75.2" height="24" rx="12.0" fill="#0E1A31" stroke="#1B2A45"/><text x="183.6" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#D6E4FF">Tailwind</text></g>
+<g class=""><rect x="228.2" y="183" width="54.5" height="24" rx="12.0" fill="#0E1A31" stroke="#1B2A45"/><text x="255.4" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#D6E4FF">Figma</text></g>
 </g>
 <g class="card" style="animation-delay:0.30s">
 <rect x="341" y="3" width="318" height="226" rx="18" fill="#0B1322" stroke="#1B2A45"/>
@@ -46,7 +47,7 @@
 <text x="363" y="155" class="sans" font-size="13.5" fill="#94A3C0">with Node, Express and MongoDB.</text>
 <g class=""><rect x="363" y="183" width="68.3" height="24" rx="12.0" fill="#0E1A31" stroke="#1B2A45"/><text x="397.1" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#D6E4FF">Node.js</text></g>
 <g class=""><rect x="438.3" y="183" width="68.3" height="24" rx="12.0" fill="#0E1A31" stroke="#1B2A45"/><text x="472.5" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#D6E4FF">Express</text></g>
-<g class=""><rect x="513.6" y="183" width="68.3" height="24" rx="12.0" fill="#0E1A31" stroke="#1B2A45"/><text x="547.8" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#D6E4FF">MongoDB</text></g>
+<g class=""><rect x="513.6" y="183" width="82.1" height="24" rx="12.0" fill="#0E1A31" stroke="#1B2A45"/><text x="554.6" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#D6E4FF">REST APIs</text></g>
 </g>
 <g class="card" style="animation-delay:0.45s">
 <rect x="681" y="3" width="318" height="226" rx="18" fill="#0B1322" stroke="#1B2A45"/>

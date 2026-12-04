@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 44" width="1000" height="44" role="img" aria-label="Also: MERN Stack, REST APIs">
+<title>Also: MERN Stack, REST APIs</title>
+<defs><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0EA5E9"/><stop offset=".5" stop-color="#086FFD"/><stop offset="1" stop-color="#6D4AFF"/></linearGradient></defs>
+<style>
+.sans{font-family:'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif}
+.mono{font-family:'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'SF Mono', Menlo, monospace}
+.pre{white-space:pre}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes rise{from{transform:translateY(6px)}to{transform:none}}  /* motion only: content never starts hidden */
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cursor{animation:blink 1.05s step-end infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<g><rect x="381.8" y="7" width="116.0" height="30" rx="15.0" fill="#EAF2FF" stroke="#DBE5F6"/><circle cx="397.8" cy="22.0" r="4" fill="url(#accent)"/><text x="409.8" y="26.7" class="mono" font-size="13" font-weight="600" fill="#0A4BB0" textLength="76.0" lengthAdjust="spacing">MERN Stack</text></g>
+<g><rect x="509.8" y="7" width="108.4" height="30" rx="15.0" fill="#EAF2FF" stroke="#DBE5F6"/><circle cx="525.8" cy="22.0" r="4" fill="url(#accent)"/><text x="537.8" y="26.7" class="mono" font-size="13" font-weight="600" fill="#0A4BB0" textLength="68.4" lengthAdjust="spacing">REST APIs</text></g>
+</svg>

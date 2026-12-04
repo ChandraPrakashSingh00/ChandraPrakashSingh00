@@ -1,6 +1,6 @@
 <!-- Hero -->
 <p align="center">
-  <a href="https://github.com/chandraprakashsingh00">
+  <a href="https://www.chandradev.in">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://www.chandradev.in"><img src="assets/badges/website.svg" height="20" alt="Website: chandradev.in" valign="middle" /></a>
   <a href="https://github.com/chandraprakashsingh00"><img src="assets/badges/github.svg" height="20" alt="GitHub: chandraprakashsingh00" valign="middle" /></a>
   <a href="https://www.linkedin.com/in/chandraprakashsingh00/"><img src="assets/badges/linkedin.svg" height="20" alt="LinkedIn: chandraprakashsingh00" valign="middle" /></a>
   <a href="https://www.instagram.com/chandraprakashsingh00/"><img src="assets/badges/instagram.svg" height="20" alt="Instagram: chandraprakashsingh00" valign="middle" /></a>
@@ -58,11 +59,17 @@
   <br/><br/>
   <a href="https://skillicons.dev">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html,css,js,ts,react,redux,tailwind,vite,nodejs,express,mongodb,npm,postman,git,github,vscode&amp;perline=8&amp;theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=html,css,js,ts,react,redux,tailwind,vite,nodejs,express,mongodb,npm,postman,git,github,vscode&amp;perline=8&amp;theme=light">
-      <img alt="MERN stack: HTML, CSS, JavaScript, TypeScript, React, Redux, Tailwind CSS, Vite, Node.js, Express, MongoDB, npm, Postman, Git, GitHub, VS Code" src="https://skillicons.dev/icons?i=html,css,js,ts,react,redux,tailwind,vite,nodejs,express,mongodb,npm,postman,git,github,vscode&amp;perline=8&amp;theme=dark" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=js,ts,html,css,react,redux,tailwind,figma,nodejs,express,mongodb,npm,postman,git,github,vscode&amp;perline=8&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=js,ts,html,css,react,redux,tailwind,figma,nodejs,express,mongodb,npm,postman,git,github,vscode&amp;perline=8&amp;theme=light">
+      <img alt="JavaScript, TypeScript, HTML, CSS, React.js, Redux, Tailwind CSS, Figma, Node.js, Express.js, MongoDB, npm, Postman, Git, GitHub, VS Code" src="https://skillicons.dev/icons?i=js,ts,html,css,react,redux,tailwind,figma,nodejs,express,mongodb,npm,postman,git,github,vscode&amp;perline=8&amp;theme=dark" />
     </picture>
   </a>
+  <br/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-extra-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/stack-extra-light.svg">
+    <img alt="Also: MERN Stack, REST APIs" src="assets/stack-extra-dark.svg" width="100%" />
+  </picture>
 </p>
 
 <!-- 04 · How This Profile Works -->
@@ -82,9 +89,11 @@
 
 <!-- Footer -->
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
-    <img alt="Designed and built by Chandra Prakash Singh" src="assets/footer-dark.svg" width="100%" />
-  </picture>
+  <a href="https://www.chandradev.in">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
+      <img alt="Designed and built by Chandra Prakash Singh" src="assets/footer-dark.svg" width="100%" />
+    </picture>
+  </a>
 </p>
