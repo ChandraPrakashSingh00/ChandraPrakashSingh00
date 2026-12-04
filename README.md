@@ -11,7 +11,9 @@
 
 <p align="center">
   <a href="https://github.com/chandraprakashsingh00"><img src="assets/badges/github.svg" height="20" alt="GitHub: chandraprakashsingh00" valign="middle" /></a>
-  <img src="https://komarev.com/ghpvc/?username=chandraprakashsingh00&amp;style=flat&amp;color=E8590C&amp;label=VISITS" height="20" alt="Profile views" valign="middle" />
+  <a href="https://www.linkedin.com/in/chandraprakashsingh00/"><img src="assets/badges/linkedin.svg" height="20" alt="LinkedIn: chandraprakashsingh00" valign="middle" /></a>
+  <a href="https://www.instagram.com/chandraprakashsingh00/"><img src="assets/badges/instagram.svg" height="20" alt="Instagram: chandraprakashsingh00" valign="middle" /></a>
+  <img src="https://komarev.com/ghpvc/?username=chandraprakashsingh00&amp;style=flat&amp;color=086FFD&amp;label=VISITS" height="20" alt="Profile views" valign="middle" />
 </p>
 
 <!-- 01 · Live Profile (numbers are refreshed every hour by today.py) -->
@@ -56,9 +58,9 @@
   <br/><br/>
   <a href="https://skillicons.dev">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=js,py,cpp,html,css,scss,react,nextjs,express,nodejs,git,githubactions,vscode,figma,linux,windows&amp;perline=8&amp;theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=js,py,cpp,html,css,scss,react,nextjs,express,nodejs,git,githubactions,vscode,figma,linux,windows&amp;perline=8&amp;theme=light">
-      <img alt="JavaScript, Python, C++, HTML, CSS, SCSS, React, Next.js, Express, Node.js, Git, GitHub Actions, VS Code, Figma, Linux, Windows" src="https://skillicons.dev/icons?i=js,py,cpp,html,css,scss,react,nextjs,express,nodejs,git,githubactions,vscode,figma,linux,windows&amp;perline=8&amp;theme=dark" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html,css,js,ts,react,redux,tailwind,vite,nodejs,express,mongodb,npm,postman,git,github,vscode&amp;perline=8&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=html,css,js,ts,react,redux,tailwind,vite,nodejs,express,mongodb,npm,postman,git,github,vscode&amp;perline=8&amp;theme=light">
+      <img alt="MERN stack: HTML, CSS, JavaScript, TypeScript, React, Redux, Tailwind CSS, Vite, Node.js, Express, MongoDB, npm, Postman, Git, GitHub, VS Code" src="https://skillicons.dev/icons?i=html,css,js,ts,react,redux,tailwind,vite,nodejs,express,mongodb,npm,postman,git,github,vscode&amp;perline=8&amp;theme=dark" />
     </picture>
   </a>
 </p>

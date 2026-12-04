@@ -23,22 +23,48 @@ ASSETS = ROOT / 'assets'
 PROFILE = dict(
     name='Chandra Prakash Singh',
     initials='CPS',
+    prompt='chandra@singh',
     github='chandraprakashsingh00',
+    linkedin='chandraprakashsingh00',   # linkedin.com/in/<this>
+    instagram='chandraprakashsingh00',  # instagram.com/<this>
     role='Full Stack Developer',
-    typing=['web apps', 'REST APIs', 'clean interfaces', 'things that ship'],
-    chips=['React', 'Next.js', 'Node.js', 'Express', 'Python'],
+    typing=['MERN apps', 'REST APIs', 'clean interfaces', 'things that ship'],
+    chips=['MongoDB', 'Express', 'React', 'Node.js', 'TypeScript'],
 )
+
+# right-hand side of the live stats card (dark_mode.svg / light_mode.svg)
+# None = empty line, 'contact' = the "- Contact ---" divider, value None = filled in by today.py
+CARD_ROWS = [
+    (['OS'], 'Windows 11'),
+    (['Uptime'], None),
+    (['Role'], PROFILE['role']),
+    (['Stack'], 'MERN (MongoDB, Express, React, Node)'),
+    (['IDE'], 'VS Code'),
+    None,
+    (['Languages', 'Programming'], 'JavaScript, TypeScript'),
+    (['Languages', 'Web'], 'HTML, CSS'),
+    (['Languages', 'Real'], 'English, Hindi'),
+    (['Frontend'], 'React, Redux, Tailwind CSS'),
+    (['Backend'], 'Node.js, Express, MongoDB'),
+    None,
+    (['Tools'], 'Git, GitHub, Postman, npm'),
+    None,
+    'contact',
+    (['GitHub'], PROFILE['github']),
+    (['LinkedIn'], PROFILE['linkedin']),
+    (['Instagram'], PROFILE['instagram']),
+]
 
 BUILD_CARDS = [
     dict(icon='browser', title='Frontend', tag='skeleton',
-         lines=['Responsive, fast and accessible', 'interfaces with a clean design.'],
-         chips=['React', 'Next.js', 'CSS']),
+         lines=['Responsive, fast and accessible', 'UIs with React and Tailwind.'],
+         chips=['React', 'Redux', 'Tailwind']),
     dict(icon='server', title='Backend', tag='status',
-         lines=['REST APIs, auth and databases', 'that are reliable and tested.'],
-         chips=['Node.js', 'Express', 'Python']),
+         lines=['REST APIs, auth and databases', 'with Node, Express and MongoDB.'],
+         chips=['Node.js', 'Express', 'MongoDB']),
     dict(icon='rocket', title='Deploy & Automate', tag='progress',
          lines=['Git workflows, CI/CD pipelines', 'and shipping to production.'],
-         chips=['Git', 'Actions', 'Linux']),
+         chips=['Git', 'GitHub', 'Postman']),
 ]
 
 PIPELINE = [
@@ -62,40 +88,45 @@ HEADERS = {
 SANS = "'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'SF Mono', Menlo, monospace"
 
+BRAND = '#086FFD'
+
 THEMES = {
     'dark': dict(
-        bg='#0D0A14', surface='#15111E', surface2='#1D1729', border='#2C2439',
-        text='#F4F1FA', muted='#A79EB9', dim='#6F6682',
-        dots='#FFFFFF', dots_op=0.06,
-        g1='#FFB547', g2='#FF6A5C', g3='#C65BCF',
-        glow1='#FF7A45', glow2='#8B5CF6', glow_op=0.30,
-        ok='#4ADE80', chip_bg='#231C30', chip_text='#E9E2F7',
+        bg='#060B16', surface='#0B1322', surface2='#101A2F', border='#1B2A45',
+        text='#EEF4FF', muted='#94A3C0', dim='#5F6E8A',
+        dots='#FFFFFF', dots_op=0.05,
+        g1='#4CC9FF', g2=BRAND, g3='#7B61FF',
+        accent='#3D8BFF', type='#4CC9FF',
+        glow1=BRAND, glow2='#7B61FF', glow_op=0.32,
+        ok='#34D399', chip_bg='#0E1A31', chip_text='#D6E4FF',
         shadow='#000000', shadow_op=0.55,
         # stats card text colours
-        key='#FFB547', value='#CDBDFF', cc='#564D66', add='#4ADE80', dele='#FF6A5C',
+        key='#4D9BFF', value='#DCE7FF', cc='#33415C', add='#34D399', dele='#F87171',
     ),
     'light': dict(
-        bg='#FFFAF5', surface='#FFFFFF', surface2='#FFF4EA', border='#EEE1D4',
-        text='#1D1527', muted='#5E5470', dim='#978DA6',
-        dots='#5A3A1A', dots_op=0.08,
-        g1='#F08C00', g2='#E8455A', g3='#9C36B5',
-        glow1='#FFA94D', glow2='#B197FC', glow_op=0.30,
-        ok='#2F9E44', chip_bg='#FFF0E3', chip_text='#7A3A0E',
-        shadow='#7A4A2A', shadow_op=0.22,
-        key='#C2410C', value='#6D28D9', cc='#C4BACF', add='#2F9E44', dele='#E03131',
+        bg='#F6F9FF', surface='#FFFFFF', surface2='#EEF4FF', border='#DBE5F6',
+        text='#0B1324', muted='#4A5873', dim='#8592AB',
+        dots='#0B3A8A', dots_op=0.07,
+        g1='#0EA5E9', g2=BRAND, g3='#6D4AFF',
+        accent=BRAND, type=BRAND,
+        glow1='#7DB4FF', glow2='#A5B4FC', glow_op=0.35,
+        ok='#059669', chip_bg='#EAF2FF', chip_text='#0A4BB0',
+        shadow='#1E3A8A', shadow_op=0.18,
+        key='#0858D6', value='#1E293B', cc='#B5C2D8', add='#059669', dele='#DC2626',
     ),
 }
 
 # the code window in the hero stays dark in both themes
-CODE = dict(bg='#141020', bar='#1B1528', border='#2E2540', text='#ECE7F6', kw='#FF8BA7',
-            key='#FFB547', str='#9EE6A4', num='#7FD1FF', punc='#8E86A3', comment='#6E6580')
+CODE = dict(bg='#0A1120', bar='#0F192C', border='#1E2D4A', text='#E6EEFF', kw='#C792EA',
+            key='#4CC9FF', str='#A5E3A0', num='#FFB86C', punc='#7A88A8', comment='#55637F',
+            cursor='#4CC9FF')
 
 BASE_CSS = f"""
 .sans{{font-family:{SANS}}}
 .mono{{font-family:{MONO}}}
 .pre{{white-space:pre}}
 @keyframes blink{{0%,49%{{opacity:1}}50%,100%{{opacity:0}}}}
-@keyframes rise{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}
+@keyframes rise{{from{{transform:translateY(6px)}}to{{transform:none}}}}  /* motion only: content never starts hidden */
 @keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
 @keyframes bob{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-5px)}}}}
 @keyframes spin{{to{{transform:rotate(360deg)}}}}
@@ -255,7 +286,7 @@ def hero(t, theme):
     x0 = 48 + 10 * cw
     total, events = typing_frames(P['typing'])
     line = [f'<g class="in4">',
-            f'<text x="48" y="{base}" class="mono" font-size="{fs}" fill="{t["g2"]}" textLength="{cw:.1f}" '
+            f'<text x="48" y="{base}" class="mono" font-size="{fs}" fill="{t["accent"]}" textLength="{cw:.1f}" '
             f'lengthAdjust="spacing">&gt;</text>',
             f'<text x="{48 + 2 * cw:.1f}" y="{base}" class="mono" font-size="{fs}" fill="{t["text"]}" '
             f'textLength="{7 * cw:.1f}" lengthAdjust="spacing">I build</text>']
@@ -264,10 +295,10 @@ def hero(t, theme):
         defs.append(f'<clipPath id="tw{i}"><rect x="{x0:.1f}" y="{base - 22}" width="0" height="32">'
                     f'{discrete("width", total, pairs, 0)}</rect></clipPath>')
         line.append(f'<text x="{x0:.1f}" y="{base}" class="mono" font-size="{fs}" font-weight="600" '
-                    f'fill="{t["g1"]}" textLength="{len(word) * cw:.1f}" lengthAdjust="spacing" '
+                    f'fill="{t["type"]}" textLength="{len(word) * cw:.1f}" lengthAdjust="spacing" '
                     f'clip-path="url(#tw{i})">{esc(word)}</text>')
     line.append(f'<rect class="cursor" x="{x0 + 2:.1f}" y="{base - 16}" width="10" height="21" rx="1.5" '
-                f'fill="{t["g1"]}">{discrete("x", total, [(tm, x0 + 2 + k * cw) for tm, _, k in events], x0 + 2)}'
+                f'fill="{t["type"]}">{discrete("x", total, [(tm, x0 + 2 + k * cw) for tm, _, k in events], x0 + 2)}'
                 f'</rect></g>')
     body += line
 
@@ -286,9 +317,9 @@ def hero(t, theme):
         (0, [('const ', 'kw'), ('developer', 'text'), (' = {', 'punc')]),
         (2, [('name', 'key'), (': ', 'punc'), (f'"{name}"', 'str'), (',', 'punc')]),
         (2, [('role', 'key'), (': ', 'punc'), (f'"{esc(P["role"])}"', 'str'), (',', 'punc')]),
-        (2, [('stack', 'key'), (': [', 'punc'), ('"React"', 'str'), (', ', 'punc'), ('"Node"', 'str'),
-             (', ', 'punc'), ('"Python"', 'str'), ('],', 'punc')]),
-        (2, [('learning', 'key'), (': ', 'punc'), ('true', 'num'), (',', 'punc')]),
+        (2, [('stack', 'key'), (': ', 'punc'), ('"MERN"', 'str'), (',', 'punc')]),
+        (2, [('tools', 'key'), (': [', 'punc'), ('"Git"', 'str'), (', ', 'punc'), ('"GitHub"', 'str'),
+             (', ', 'punc'), ('"Postman"', 'str'), ('],', 'punc')]),
         (2, [('coffee', 'key'), (': ', 'punc'), ('Infinity', 'num'), (',', 'punc')]),
         (0, [('};', 'punc')]),
         (0, [('// always building something new', 'comment')]),
@@ -322,7 +353,7 @@ def hero(t, theme):
                    f'font-size="{cfs}" textLength="{text_len * ccw:.1f}" lengthAdjust="spacing">{spans}</text>')
         if n == len(code) - 1:
             win.append(f'<rect class="cursor" x="{cx + text_len * ccw + 4:.1f}" y="{y - 11}" width="7.5" height="14" '
-                       f'rx="1" fill="{t["g1"] if theme == "dark" else "#FFB547"}"/>')
+                       f'rx="1" fill="{CODE["cursor"]}"/>')
         win.append('</g>')
     win.append('</g></g></g>')
     body += win
@@ -355,7 +386,7 @@ def header(t, num, title, sub):
 #  "What I build" cards
 # --------------------------------------------------------------------------- #
 def build(t):
-    W, H = 1000, 232
+    W, H = 1000, 238
     cw, ch, gap = 318, 226, 22
     defs = [sunset('accent', t), shimmer('bar', t, 0, 318, 5)]
     css = """.card{animation:rise .8s ease-out both}
@@ -377,7 +408,7 @@ def build(t):
              f'<g clip-path="url(#cc{i})"><rect x="{x}" y="{y}" width="{cw}" height="3" fill="url(#bar)"/></g>',
              f'<g class="ico" style="animation-delay:{i * 0.6:.1f}s">'
              f'<rect x="{x + 22}" y="{y + 24}" width="48" height="48" rx="13" fill="{t["surface2"]}" stroke="{t["border"]}"/>'
-             f'{icon(card["icon"], x + 46, y + 48, 1.05, t["g2"])}</g>']
+             f'{icon(card["icon"], x + 46, y + 48, 1.05, t["accent"])}</g>']
         # small live detail in the top-right corner
         rx, ry = x + cw - 22, y + 40
         if card['tag'] == 'skeleton':
@@ -430,13 +461,13 @@ def automation(t):
         arrive = 0 if i == 0 else min(0.985, (x - r - x_start) / (x_end - x_start))
         a2 = min(arrive + 0.14, 0.999)
         body.append(f'<g class="node" style="animation-delay:{0.1 + i * 0.12:.2f}s">'
-                     f'<circle cx="{x}" cy="{cy}" r="{r}" fill="none" stroke="{t["g2"]}" stroke-width="2" opacity="0">'
+                     f'<circle cx="{x}" cy="{cy}" r="{r}" fill="none" stroke="{t["accent"]}" stroke-width="2" opacity="0">'
                      f'<animate attributeName="r" dur="{dur}s" repeatCount="indefinite" keyTimes="0;{arrive:.3f};{a2:.3f};1" '
                      f'values="{r};{r};{r + 14};{r + 14}"/>'
                      f'<animate attributeName="opacity" dur="{dur}s" repeatCount="indefinite" keyTimes="0;{arrive:.3f};{a2:.3f};1" '
                      f'values="0;.8;0;0"/></circle>'
                      f'<circle cx="{x}" cy="{cy}" r="{r}" fill="{t["surface2"]}" stroke="{t["border"]}" stroke-width="1.5"/>'
-                     f'{icon(ic, x, cy, 1.05, t["g2"])}'
+                     f'{icon(ic, x, cy, 1.05, t["accent"])}'
                      f'<text x="{x}" y="{cy + 62}" text-anchor="middle" class="sans" font-size="15" font-weight="700" '
                      f'fill="{t["text"]}">{esc(title)}</text>'
                      f'<text x="{x}" y="{cy + 82}" text-anchor="middle" class="mono" font-size="11" '
@@ -452,7 +483,7 @@ def automation(t):
 #  Footer
 # --------------------------------------------------------------------------- #
 def footer(t):
-    W, H = 1000, 128
+    W, H = 1000, 134
     wl, amp, cy = 125, 7, 26
     d = f'M-250 {cy}' + ''.join(f'q{wl / 4} {-amp * 2} {wl / 2} 0t{wl / 2} 0' for _ in range(12))
     defs = (sunset('accent', t) + sunset('tile', t, '0', '0', '1', '1') +
@@ -469,7 +500,7 @@ def footer(t):
 <g class="in">
 {logo_tile(484, 46, 32, t, 'tile', 10.5)}
 <text x="500" y="102" text-anchor="middle" class="sans" font-size="13.5" fill="{t["muted"]}">Designed &amp; built by <tspan fill="{t["text"]}" font-weight="700">{esc(P["name"])}</tspan></text>
-<text x="500" y="121" text-anchor="middle" class="mono" font-size="11" fill="{t["dim"]}">github.com/{esc(P["github"])}  ·  stats refresh every hour</text>
+<text x="500" y="121" text-anchor="middle" class="mono" font-size="11" fill="{t["dim"]}">@{esc(P["github"])}  ·  GitHub  ·  LinkedIn  ·  Instagram</text>
 </g>"""
     return svg(W, H, f'Designed and built by {P["name"]}', body, defs, css)
 
@@ -483,24 +514,34 @@ OCTICON = ('M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-
            '2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 '
            '3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 '
            '12.23C22 6.58 17.52 2 12 2z')
-BADGE_COLOR = '#E8590C'
+BADGE_COLOR = BRAND
+
+BADGE_GLYPHS = {
+    'github': f'<path fill="#fff" d="{OCTICON}"/>',
+    'linkedin': ('<rect x="2" y="2" width="20" height="20" rx="3.5" fill="#fff"/>'
+                 '<rect x="6" y="10" width="3" height="8" fill="#555"/><circle cx="7.5" cy="6.8" r="1.8" fill="#555"/>'
+                 '<path d="M11.5 10h2.8v1.3c.5-.9 1.6-1.5 2.9-1.5 2.2 0 2.8 1.4 2.8 3.4V18h-3v-4.2c0-1-.3-1.6-1.2-1.6s-1.3.7-1.3 1.6V18h-3z" fill="#555"/>'),
+    'instagram': ('<rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="#fff" stroke-width="2.3"/>'
+                  '<circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2.3"/>'
+                  '<circle cx="17.3" cy="6.7" r="1.4" fill="#fff"/>'),
+}
 
 
-def badge():
-    label, value = 'GitHub', PROFILE['github']
-    lw = 22 + len(label) * 6.6 + 8
-    vw = len(value) * 6.6 + 12
+def badge(kind, label, value):
+    """Flat 20px badge that matches the VISITS counter next to it."""
+    lt, vt = len(label) * 6.4, len(value) * 6.3   # text widths, forced with textLength
+    lw, vw = 22 + lt + 7, vt + 12
     w = lw + vw
     font = 'DejaVu Sans,Verdana,Geneva,sans-serif'
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.1f} 20" width="{w:.1f}" height="20" role="img" aria-label="GitHub: {value}">
-<title>GitHub: {value}</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.1f} 20" width="{w:.1f}" height="20" role="img" aria-label="{label}: {value}">
+<title>{label}: {value}</title>
 <linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>
 <clipPath id="r"><rect width="{w:.1f}" height="20" rx="3" fill="#fff"/></clipPath>
 <g clip-path="url(#r)"><rect width="{lw:.1f}" height="20" fill="#555"/><rect x="{lw:.1f}" width="{vw:.1f}" height="20" fill="{BADGE_COLOR}"/><rect width="{w:.1f}" height="20" fill="url(#s)"/></g>
-<g transform="translate(5 3.5) scale(.54)" fill="#fff"><path d="{OCTICON}"/></g>
+<g transform="translate(5 3.5) scale(.54)">{BADGE_GLYPHS[kind]}</g>
 <g fill="#fff" font-family="{font}" font-size="11">
-<text x="22" y="15" fill="#010101" fill-opacity=".3">{label}</text><text x="22" y="14">{label}</text>
-<text x="{lw + vw / 2:.1f}" y="15" text-anchor="middle" fill="#010101" fill-opacity=".3">{value}</text><text x="{lw + vw / 2:.1f}" y="14" text-anchor="middle">{value}</text>
+<text x="22" y="15" fill="#010101" fill-opacity=".3" textLength="{lt:.1f}">{label}</text><text x="22" y="14" textLength="{lt:.1f}">{label}</text>
+<text x="{lw + 6:.1f}" y="15" fill="#010101" fill-opacity=".3" textLength="{vt:.1f}">{value}</text><text x="{lw + 6:.1f}" y="14" textLength="{vt:.1f}">{value}</text>
 </g></svg>
 """
 
@@ -574,7 +615,45 @@ text, tspan {{white-space: pre;}}
 
     # plain text colour of the two <text> blocks
     s = re.sub(r'(<text x="(?:390|30)" y="(?:42|456)" fill=")[^"]+(")', rf'\g<1>{t["text"]}\g<2>', s)
+    # rebuild the right-hand info block from CARD_ROWS (keeps today.py's uptime value)
+    m = re.search(r'<text x="390" y="42"[^>]*>\n.*?\n</text>', s, re.S)
+    assert m, 'info block not found'
+    uptime = re.search(r'id="uptime_data">([^<]*)<', s).group(1)
+    s = s[:m.start()] + card_info(t, uptime) + s[m.end():]
     path.write_text(s, encoding='utf-8')
+
+
+CARD_WIDTH = 61   # every info line is this many monospace characters wide
+
+
+def card_info(t, uptime):
+    rows = [None] + CARD_ROWS        # first row is the prompt header
+    step = min(26, (424 - 42) // (len(rows) - 1))
+    lines = []
+    for i, row in enumerate(rows):
+        y = 42 + i * step
+        if i == 0:
+            p = PROFILE['prompt']
+            lines.append(f'<tspan x="390" y="{y}">{esc(p)}</tspan> ' + '—' * (CARD_WIDTH - len(p) - 1))
+        elif row is None:
+            lines.append(f'<tspan x="390" y="{y}" class="cc">. </tspan>')
+        elif row == 'contact':
+            lines.append(f'<tspan x="390" y="{y}">- Contact</tspan> -' + '—' * (CARD_WIDTH - 11))
+        else:
+            keys, value = row
+            el_id = None
+            if value is None:
+                el_id, value = 'uptime_data', uptime
+            used = 2 + len('.'.join(keys)) + 1 + 2 + len(value)
+            dots = CARD_WIDTH - used
+            assert dots >= 1, f'card line too long: {keys} {value}'
+            key_html = '.'.join(f'<tspan class="key">{esc(k)}</tspan>' for k in keys)
+            dots_id = f' id="{el_id}_dots"' if el_id else ''
+            val_id = f' id="{el_id}"' if el_id else ''
+            lines.append(f'<tspan x="390" y="{y}" class="cc">. </tspan>{key_html}:'
+                         f'<tspan class="cc"{dots_id}> {"." * dots} </tspan>'
+                         f'<tspan class="value"{val_id}>{esc(value)}</tspan>')
+    return f'<text x="390" y="42" fill="{t["text"]}">\n' + '\n'.join(lines) + '\n</text>'
 
 
 # --------------------------------------------------------------------------- #
@@ -596,7 +675,9 @@ def main():
         write(f'footer-{theme}.svg', footer(t))
         restyle_card(ROOT / f'{theme}_mode.svg', t)
         out.append(f'{theme}_mode.svg (restyled)')
-    write('badges/github.svg', badge())
+    write('badges/github.svg', badge('github', 'GitHub', PROFILE['github']))
+    write('badges/linkedin.svg', badge('linkedin', 'LinkedIn', PROFILE['linkedin']))
+    write('badges/instagram.svg', badge('instagram', 'Instagram', PROFILE['instagram']))
     print('built:', *out, sep='\n  ')
 
 
