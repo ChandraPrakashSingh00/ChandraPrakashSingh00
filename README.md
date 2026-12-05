@@ -14,7 +14,7 @@
   <a href="https://github.com/chandraprakashsingh00"><img src="assets/badges/github.svg" height="20" alt="GitHub: chandraprakashsingh00" valign="middle" /></a>
   <a href="https://www.linkedin.com/in/chandraprakashsingh00/"><img src="assets/badges/linkedin.svg" height="20" alt="LinkedIn: chandraprakashsingh00" valign="middle" /></a>
   <a href="https://www.instagram.com/chandraprakashsingh00/"><img src="assets/badges/instagram.svg" height="20" alt="Instagram: chandraprakashsingh00" valign="middle" /></a>
-  <img src="https://komarev.com/ghpvc/?username=chandraprakashsingh00&amp;style=flat&amp;color=086FFD&amp;label=VISITS" height="20" alt="Profile views" valign="middle" />
+  <img src="https://komarev.com/ghpvc/?username=chandraprakashsingh00&amp;style=flat&amp;color=080808&amp;label=VISITS" height="20" alt="Profile views" valign="middle" />
 </p>
 
 <!-- 01 · Live Profile (numbers are refreshed every hour by today.py) -->

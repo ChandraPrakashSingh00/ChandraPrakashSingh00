@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 238" width="1000" height="238" role="img" aria-label="What I build: frontend, backend, deploy and automate">
 <title>What I build: frontend, backend, deploy and automate</title>
-<defs><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0EA5E9"/><stop offset=".5" stop-color="#086FFD"/><stop offset="1" stop-color="#6D4AFF"/></linearGradient><linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="318" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#0EA5E9"/><stop offset=".33" stop-color="#086FFD"/><stop offset=".66" stop-color="#6D4AFF"/><stop offset="1" stop-color="#0EA5E9"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="318 0" dur="5s" repeatCount="indefinite"/></linearGradient><clipPath id="cc0"><rect x="1" y="3" width="318" height="226" rx="18"/></clipPath><clipPath id="cc1"><rect x="341" y="3" width="318" height="226" rx="18"/></clipPath><clipPath id="cc2"><rect x="681" y="3" width="318" height="226" rx="18"/></clipPath></defs>
+<defs><linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="318" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#080808"/><stop offset=".33" stop-color="#B8FF00"/><stop offset=".66" stop-color="#080808"/><stop offset="1" stop-color="#080808"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="318 0" dur="5s" repeatCount="indefinite"/></linearGradient><clipPath id="cc0"><rect x="1" y="3" width="318" height="226" rx="18"/></clipPath><clipPath id="cc1"><rect x="341" y="3" width="318" height="226" rx="18"/></clipPath><clipPath id="cc2"><rect x="681" y="3" width="318" height="226" rx="18"/></clipPath></defs>
 <style>
 .sans{font-family:'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif}
 .mono{font-family:'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, 'SF Mono', Menlo, monospace}
@@ -23,42 +23,42 @@
 .fill{transform-box:fill-box;transform-origin:left;animation:load 2.8s ease-in-out infinite}
 @keyframes load{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}</style>
 <g class="card" style="animation-delay:0.15s">
-<rect x="1" y="3" width="318" height="226" rx="18" fill="#FFFFFF" stroke="#DBE5F6"/>
+<rect x="1" y="3" width="318" height="226" rx="18" fill="#FFFFFF" stroke="#E3E3E3"/>
 <g clip-path="url(#cc0)"><rect x="1" y="3" width="318" height="3" fill="url(#bar)"/></g>
-<g class="ico" style="animation-delay:0.0s"><rect x="23" y="27" width="48" height="48" rx="13" fill="#EEF4FF" stroke="#DBE5F6"/><g transform="translate(34.4 38.4) scale(1.05)" fill="none" stroke="#086FFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19"/><path d="M10 12.5l-2 2 2 2M14 12.5l2 2-2 2"/></g></g>
-<rect class="sk" style="animation-delay:0.0s" x="239" y="33" width="58" height="5" rx="2.5" fill="#DBE5F6"/>
-<rect class="sk" style="animation-delay:0.2s" x="257" y="43" width="40" height="5" rx="2.5" fill="#DBE5F6"/>
-<rect class="sk" style="animation-delay:0.4s" x="247" y="53" width="50" height="5" rx="2.5" fill="#DBE5F6"/>
-<text x="23" y="109" class="sans" font-size="19" font-weight="700" fill="#0B1324">Frontend</text>
-<text x="23" y="135" class="sans" font-size="13.5" fill="#4A5873">Responsive, fast and accessible</text>
-<text x="23" y="155" class="sans" font-size="13.5" fill="#4A5873">UIs with React and Tailwind.</text>
-<g class=""><rect x="23" y="183" width="54.5" height="24" rx="12.0" fill="#EAF2FF" stroke="#DBE5F6"/><text x="50.2" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#0A4BB0">React</text></g>
-<g class=""><rect x="84.5" y="183" width="54.5" height="24" rx="12.0" fill="#EAF2FF" stroke="#DBE5F6"/><text x="111.8" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#0A4BB0">Redux</text></g>
-<g class=""><rect x="146.0" y="183" width="75.2" height="24" rx="12.0" fill="#EAF2FF" stroke="#DBE5F6"/><text x="183.6" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#0A4BB0">Tailwind</text></g>
-<g class=""><rect x="228.2" y="183" width="54.5" height="24" rx="12.0" fill="#EAF2FF" stroke="#DBE5F6"/><text x="255.4" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#0A4BB0">Figma</text></g>
+<g class="ico" style="animation-delay:0.0s"><rect x="23.5" y="27.5" width="47" height="47" rx="13" fill="#080808" stroke="#080808"/><g transform="translate(34.4 38.4) scale(1.05)" fill="none" stroke="#B8FF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19"/><path d="M10 12.5l-2 2 2 2M14 12.5l2 2-2 2"/></g></g>
+<rect class="sk" style="animation-delay:0.0s" x="239" y="33" width="58" height="5" rx="2.5" fill="#E3E3E3"/>
+<rect class="sk" style="animation-delay:0.2s" x="257" y="43" width="40" height="5" rx="2.5" fill="#E3E3E3"/>
+<rect class="sk" style="animation-delay:0.4s" x="247" y="53" width="50" height="5" rx="2.5" fill="#E3E3E3"/>
+<text x="23" y="109" class="sans" font-size="19" font-weight="700" fill="#080808">Frontend</text>
+<text x="23" y="135" class="sans" font-size="13.5" fill="#575757">Responsive, fast and accessible</text>
+<text x="23" y="155" class="sans" font-size="13.5" fill="#575757">UIs with React and Tailwind.</text>
+<g class=""><rect x="23" y="183" width="54.5" height="24" rx="12.0" fill="#F2F2F2" stroke="#E3E3E3"/><text x="50.2" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#242424">React</text></g>
+<g class=""><rect x="84.5" y="183" width="54.5" height="24" rx="12.0" fill="#F2F2F2" stroke="#E3E3E3"/><text x="111.8" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#242424">Redux</text></g>
+<g class=""><rect x="146.0" y="183" width="75.2" height="24" rx="12.0" fill="#F2F2F2" stroke="#E3E3E3"/><text x="183.6" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#242424">Tailwind</text></g>
+<g class=""><rect x="228.2" y="183" width="54.5" height="24" rx="12.0" fill="#F2F2F2" stroke="#E3E3E3"/><text x="255.4" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#242424">Figma</text></g>
 </g>
 <g class="card" style="animation-delay:0.30s">
-<rect x="341" y="3" width="318" height="226" rx="18" fill="#FFFFFF" stroke="#DBE5F6"/>
+<rect x="341" y="3" width="318" height="226" rx="18" fill="#FFFFFF" stroke="#E3E3E3"/>
 <g clip-path="url(#cc1)"><rect x="341" y="3" width="318" height="3" fill="url(#bar)"/></g>
-<g class="ico" style="animation-delay:0.6s"><rect x="363" y="27" width="48" height="48" rx="13" fill="#EEF4FF" stroke="#DBE5F6"/><g transform="translate(374.4 38.4) scale(1.05)" fill="none" stroke="#086FFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></g></g>
-<circle class="ping" cx="573" cy="43" r="3.5" fill="#059669"/><circle cx="573" cy="43" r="3.5" fill="#059669"/><text x="637" y="47" text-anchor="end" class="mono" font-size="11.5" fill="#059669">200 OK</text>
-<text x="363" y="109" class="sans" font-size="19" font-weight="700" fill="#0B1324">Backend</text>
-<text x="363" y="135" class="sans" font-size="13.5" fill="#4A5873">REST APIs, auth and databases</text>
-<text x="363" y="155" class="sans" font-size="13.5" fill="#4A5873">with Node, Express and MongoDB.</text>
-<g class=""><rect x="363" y="183" width="68.3" height="24" rx="12.0" fill="#EAF2FF" stroke="#DBE5F6"/><text x="397.1" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#0A4BB0">Node.js</text></g>
-<g class=""><rect x="438.3" y="183" width="68.3" height="24" rx="12.0" fill="#EAF2FF" stroke="#DBE5F6"/><text x="472.5" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#0A4BB0">Express</text></g>
-<g class=""><rect x="513.6" y="183" width="82.1" height="24" rx="12.0" fill="#EAF2FF" stroke="#DBE5F6"/><text x="554.6" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#0A4BB0">REST APIs</text></g>
+<g class="ico" style="animation-delay:0.6s"><rect x="363.5" y="27.5" width="47" height="47" rx="13" fill="#080808" stroke="#080808"/><g transform="translate(374.4 38.4) scale(1.05)" fill="none" stroke="#B8FF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></g></g>
+<circle class="ping" cx="573" cy="43" r="3.5" fill="#B8FF00"/><circle cx="573" cy="43" r="3.5" fill="#B8FF00"/><text x="637" y="47" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#080808">200 OK</text>
+<text x="363" y="109" class="sans" font-size="19" font-weight="700" fill="#080808">Backend</text>
+<text x="363" y="135" class="sans" font-size="13.5" fill="#575757">REST APIs, auth and databases</text>
+<text x="363" y="155" class="sans" font-size="13.5" fill="#575757">with Node, Express and MongoDB.</text>
+<g class=""><rect x="363" y="183" width="68.3" height="24" rx="12.0" fill="#F2F2F2" stroke="#E3E3E3"/><text x="397.1" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#242424">Node.js</text></g>
+<g class=""><rect x="438.3" y="183" width="68.3" height="24" rx="12.0" fill="#F2F2F2" stroke="#E3E3E3"/><text x="472.5" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#242424">Express</text></g>
+<g class=""><rect x="513.6" y="183" width="82.1" height="24" rx="12.0" fill="#F2F2F2" stroke="#E3E3E3"/><text x="554.6" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#242424">REST APIs</text></g>
 </g>
 <g class="card" style="animation-delay:0.45s">
-<rect x="681" y="3" width="318" height="226" rx="18" fill="#FFFFFF" stroke="#DBE5F6"/>
+<rect x="681" y="3" width="318" height="226" rx="18" fill="#FFFFFF" stroke="#E3E3E3"/>
 <g clip-path="url(#cc2)"><rect x="681" y="3" width="318" height="3" fill="url(#bar)"/></g>
-<g class="ico" style="animation-delay:1.2s"><rect x="703" y="27" width="48" height="48" rx="13" fill="#EEF4FF" stroke="#DBE5F6"/><g transform="translate(714.4 38.4) scale(1.05)" fill="none" stroke="#086FFD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.2 2.2 5 6 5 10l-1.8 3.5H8.8L7 12.5c0-4 1.8-7.8 5-10z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7 12.5l-3 3.2 3.6 1M17 12.5l3 3.2-3.6 1"/><path class="flame" d="M10.2 18.5l1.8 3.5 1.8-3.5"/></g></g>
-<rect x="907" y="40" width="70" height="6" rx="3" fill="#DBE5F6"/><rect class="fill" x="907" y="40" width="70" height="6" rx="3" fill="url(#accent)"/>
-<text x="703" y="109" class="sans" font-size="19" font-weight="700" fill="#0B1324">Deploy &amp; Automate</text>
-<text x="703" y="135" class="sans" font-size="13.5" fill="#4A5873">Git workflows, CI/CD pipelines</text>
-<text x="703" y="155" class="sans" font-size="13.5" fill="#4A5873">and shipping to production.</text>
-<g class=""><rect x="703" y="183" width="40.7" height="24" rx="12.0" fill="#EAF2FF" stroke="#DBE5F6"/><text x="723.4" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#0A4BB0">Git</text></g>
-<g class=""><rect x="750.7" y="183" width="61.4" height="24" rx="12.0" fill="#EAF2FF" stroke="#DBE5F6"/><text x="781.4" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#0A4BB0">GitHub</text></g>
-<g class=""><rect x="819.1" y="183" width="68.3" height="24" rx="12.0" fill="#EAF2FF" stroke="#DBE5F6"/><text x="853.2" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#0A4BB0">Postman</text></g>
+<g class="ico" style="animation-delay:1.2s"><rect x="703.5" y="27.5" width="47" height="47" rx="13" fill="#080808" stroke="#080808"/><g transform="translate(714.4 38.4) scale(1.05)" fill="none" stroke="#B8FF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.2 2.2 5 6 5 10l-1.8 3.5H8.8L7 12.5c0-4 1.8-7.8 5-10z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M7 12.5l-3 3.2 3.6 1M17 12.5l3 3.2-3.6 1"/><path class="flame" d="M10.2 18.5l1.8 3.5 1.8-3.5"/></g></g>
+<rect x="907" y="40" width="70" height="6" rx="3" fill="#E3E3E3"/><rect class="fill" x="907" y="40" width="70" height="6" rx="3" fill="#B8FF00"/>
+<text x="703" y="109" class="sans" font-size="19" font-weight="700" fill="#080808">Deploy &amp; Automate</text>
+<text x="703" y="135" class="sans" font-size="13.5" fill="#575757">Git workflows, CI/CD pipelines</text>
+<text x="703" y="155" class="sans" font-size="13.5" fill="#575757">and shipping to production.</text>
+<g class=""><rect x="703" y="183" width="40.7" height="24" rx="12.0" fill="#F2F2F2" stroke="#E3E3E3"/><text x="723.4" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#242424">Git</text></g>
+<g class=""><rect x="750.7" y="183" width="61.4" height="24" rx="12.0" fill="#F2F2F2" stroke="#E3E3E3"/><text x="781.4" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#242424">GitHub</text></g>
+<g class=""><rect x="819.1" y="183" width="68.3" height="24" rx="12.0" fill="#F2F2F2" stroke="#E3E3E3"/><text x="853.2" y="199.0" text-anchor="middle" class="mono" font-size="11" fill="#242424">Postman</text></g>
 </g>
 </svg>
